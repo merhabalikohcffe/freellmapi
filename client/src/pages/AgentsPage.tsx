@@ -78,23 +78,30 @@ function WebAgentsPage() {
         }
       />
 
-      <section className="mb-6 rounded-3xl border bg-card p-5">
-        <h2 className="text-sm font-medium">{t('agents.quickstartTitle')}</h2>
-        <p className="mt-0.5 max-w-prose text-xs text-muted-foreground">{t('agents.quickstart')}</p>
-        <div className="mt-3 flex items-center gap-2 rounded-xl bg-muted/50 px-3 py-2">
-          <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-xs">
-            npx freellmapi setup-claude --url {origin}
-          </code>
-          <CopyButton
-            text={`npx freellmapi setup-claude --url ${origin}`}
-            className="size-7 shrink-0"
-            label={t('common.copy')}
-          />
+      <section aria-labelledby="browser-connect-title" className="mb-6 rounded-3xl border bg-card p-5">
+        <h2 id="browser-connect-title" className="text-sm font-medium">{t('agents.browserConnect.title')}</h2>
+        <p className="mt-1 max-w-prose text-xs text-muted-foreground">{t('agents.browserConnect.description')}</p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="min-w-0 rounded-xl bg-muted/40 p-3">
+            <p className="mb-1 text-xs font-medium">{t('agents.browserConnect.baseUrl')}</p>
+            <div className="flex items-center gap-2">
+              <code className="min-w-0 flex-1 break-all font-mono text-[11px]">{`${origin}/v1`}</code>
+              <CopyButton text={`${origin}/v1`} className="size-7 shrink-0" label={t('common.copy')} />
+            </div>
+          </div>
+          <div className="min-w-0 rounded-xl bg-muted/40 p-3">
+            <p className="mb-1 text-xs font-medium">{t('agents.browserConnect.apiKey')}</p>
+            <div className="flex items-center gap-2">
+              <code className="min-w-0 flex-1 break-all font-mono text-[11px]">{shownKey}</code>
+              <CopyButton
+                text={keyData?.apiKey ?? '<unified-key>'}
+                className="size-7 shrink-0"
+                label={t('common.copy')}
+              />
+            </div>
+          </div>
         </div>
-        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-          <span>{t('agents.currentKey')}</span>
-          <code className="font-mono break-all">{shownKey}</code>
-        </div>
+        <p className="mt-3 text-xs text-muted-foreground">{t('agents.browserConnect.manualOnly')}</p>
       </section>
 
       <section aria-labelledby="claude-ai-mcp-title" className="mb-6 rounded-3xl border bg-card p-5">
@@ -161,8 +168,8 @@ function WebAgentsPage() {
         </div>
         <ol className="mb-4 list-decimal space-y-1 ps-5 text-xs text-muted-foreground">
           <li>{t('agents.chatgptMcp.enableMcp')}</li>
-          <li>{t('agents.chatgptMcp.configureTunnel')}</li>
-          <li>{t('agents.chatgptMcp.addInChatgpt')}</li>
+          <li>{t('agents.chatgptMcp.addWebServer')}</li>
+          <li>{t('agents.chatgptMcp.authKeyHint')}</li>
         </ol>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="min-w-0 rounded-xl bg-muted/40 p-3">
@@ -186,26 +193,21 @@ function WebAgentsPage() {
             </div>
           </div>
         </div>
-        <p className="mt-3 text-xs text-muted-foreground">{t('agents.chatgptMcp.security')}</p>
+        <p className="mt-3 text-xs text-muted-foreground">{t('agents.chatgptMcp.directLimit')}</p>
         <a
-          href="https://github.com/merhabalikohcffe/freellmapi/blob/cloudflare-containers/docs/en/clients/01-agent-clients.md#chatgpt-private-secure-mcp-tunnel"
+          href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"
           target="_blank"
           rel="noreferrer"
           className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary underline-offset-4 hover:underline"
         >
-          {t('agents.chatgptMcp.guide')} <ExternalLink className="size-3" />
+          {t('agents.chatgptMcp.webGuide')} <ExternalLink className="size-3" />
         </a>
       </section>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {toolCatalog.map(tool => {
           const traffic = seen(tool.id)
-          const command = `npx freellmapi ${tool.command} --url ${origin}`
           const endpoint = tool.baseUrlSupport === 'root' ? origin : `${origin}/v1`
-          // The copied snippet is pasted into config files — keep it
-          // locale-independent.
-          const realConnection = `BASE_URL=${endpoint}\nAPI_KEY=${keyData?.apiKey ?? '<unified-key>'}`
-          const shownConnection = `BASE_URL=${endpoint}\nAPI_KEY=${shownKey}`
           // What the tool actually is, in one plain sentence. `t` echoes the
           // key back when neither the active locale nor English defines it, so
           // a catalog entry added ahead of its copy falls back to the wire
@@ -242,27 +244,27 @@ function WebAgentsPage() {
                   </Badge>
                 )}
                 <div>
-                  <p className="text-xs font-medium">{t('agents.setupLabel')}</p>
-                  <p className="mt-0.5 text-xs text-muted-foreground">
-                    {tool.configType === 'guide' ? t('agents.setupGuideHint') : t('agents.setupHint')}
-                  </p>
-                  <div className="mt-2 flex items-center gap-2 rounded-xl bg-muted/50 px-3 py-2">
-                    <code className="min-w-0 flex-1 truncate font-mono text-[11px]">{command}</code>
-                    <CopyButton text={command} className="size-7 shrink-0" label={t('common.copy')} />
-                  </div>
-                </div>
-                <div>
                   <p className="text-xs font-medium">{t('agents.manualLabel')}</p>
                   <p className="mt-0.5 text-xs text-muted-foreground">{t('agents.manualHint')}</p>
-                  <div className="mt-2 flex items-start gap-2 rounded-xl border px-3 py-2">
-                    <code className="min-w-0 flex-1 whitespace-pre-wrap break-all font-mono text-[11px]">
-                      {shownConnection}
-                    </code>
-                    <CopyButton
-                      text={realConnection}
-                      className="size-7 shrink-0"
-                      label={t('common.copy')}
-                    />
+                  <div className="mt-2 space-y-2">
+                    <div className="min-w-0 rounded-xl border px-3 py-2">
+                      <p className="mb-1 text-[11px] text-muted-foreground">{t('agents.endpoint')}</p>
+                      <div className="flex items-center gap-2">
+                        <code className="min-w-0 flex-1 break-all font-mono text-[11px]">{endpoint}</code>
+                        <CopyButton text={endpoint} className="size-7 shrink-0" label={t('common.copy')} />
+                      </div>
+                    </div>
+                    <div className="min-w-0 rounded-xl border px-3 py-2">
+                      <p className="mb-1 text-[11px] text-muted-foreground">{t('agents.browserConnect.apiKey')}</p>
+                      <div className="flex items-center gap-2">
+                        <code className="min-w-0 flex-1 break-all font-mono text-[11px]">{shownKey}</code>
+                        <CopyButton
+                          text={keyData?.apiKey ?? '<unified-key>'}
+                          className="size-7 shrink-0"
+                          label={t('common.copy')}
+                        />
+                      </div>
+                    </div>
                   </div>
                 </div>
                 <a

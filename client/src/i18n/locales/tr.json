@@ -1285,8 +1285,8 @@
     "passwordMin": "En az {min} karakter"
   },
   "agents": {
-    "title": "Claude.ai, ChatGPT ve kodlama araçlarını bağla",
-    "description": "Birleşik API anahtarını desteklenen istemcilere bağla. Claude.ai ve ChatGPT için MCP kurulumu, terminal araçları için ayrı bağlantı adımları aşağıdadır.",
+    "title": "Claude.ai, ChatGPT ve AI istemcilerini bağla",
+    "description": "Bağlantı adreslerini ve API anahtarını al. Kurulum komutu yok; destek durumu her istemcinin kendi ayarlarına bağlıdır.",
     "apiKey": "API anahtarı",
     "quickstartTitle": "Claude Code ve terminal istemcileri",
     "quickstart": "Bu kurulum komutu Claude Code terminal istemcisi içindir; Claude.ai web uygulaması için değildir. Claude.ai ve ChatGPT bağlantıları için aşağıdaki MCP kartlarını kullan.",
@@ -1365,7 +1365,18 @@
       "authValue": "FREELLMAPI_MCP_AUTHORIZATION değeri",
       "copyAuth": "Bearer kimlik doğrulama değerini kopyala",
       "security": "Her iki anahtarı da gizli tut; YAML dosyasına veya loglara koyma. Connector’ı kullanırken tünel istemcisi çalışır durumda olmalı. ChatGPT’de MCP erişimi planına ve çalışma alanı izinlerine bağlı olabilir.",
-      "guide": "ChatGPT tam kurulum rehberini aç"
+      "guide": "ChatGPT tam kurulum rehberini aç",
+      "addWebServer": "ChatGPT web’de Plugins → + → Add custom MCP server yolunu aç ve burada gösterilen herkese açık HTTPS MCP adresini gir. Kullanılabilirlik planına ve çalışma alanı izinlerine bağlıdır.",
+      "authKeyHint": "Bağlantı ekranında API key/Bearer kimlik doğrulaması varsa birleşik anahtarı kullan. Authorization başlığı istenirse aşağıdaki Bearer değerini kopyala.",
+      "directLimit": "Bu sayfa yalnızca URL ve anahtarı gösterir; ChatGPT ayarlarını senin yerine yapmaz. OpenAI, herkese açık eklenti yayımlama akışında sabit API key/Bearer token desteklemediğini belirtiyor. ChatGPT özel MCP ekranında bu kimlik doğrulama yöntemi yoksa bu sayfadan terminal kullanmadan bağlantı kurulamaz; tünel alternatifi ayrı çalışan bir istemci gerektirir ve burada kurulumsuz seçenek gibi sunulmuyor.",
+      "webGuide": "OpenAI özel MCP yönergelerini aç"
+    },
+    "browserConnect": {
+      "title": "Tarayıcıdan API key ile bağlan",
+      "description": "Kullanmak istediğin istemci için FreeLLMAPI adresini ve birleşik API anahtarını kopyala.",
+      "baseUrl": "OpenAI uyumlu temel URL",
+      "apiKey": "Birleşik API anahtarı",
+      "manualOnly": "Bu sayfa bağlantı bilgilerini gösterir; başka bir uygulamanın ayarlarını otomatik değiştirmez. İstemci ancak kendi ayarlarında özel temel URL ve API key girmeye izin veriyorsa buradan bağlanabilir. Bu alanlar yoksa terminal veya yerel yapılandırma gerekebilir."
     }
   },
   "update": {

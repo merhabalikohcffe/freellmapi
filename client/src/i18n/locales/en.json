@@ -840,8 +840,8 @@
     "unchecked": "unchecked"
   },
   "agents": {
-    "title": "Coding agents",
-    "description": "Connect coding tools to one free-model gateway with generated, backup-safe configuration.",
+    "title": "Connect AI clients",
+    "description": "Get connection URLs and API keys. No setup commands; support depends on each client’s own settings.",
     "apiKey": "API key",
     "quickstartTitle": "Quick start",
     "quickstart": "Fastest path: configure Claude Code from the live catalog.",
@@ -920,7 +920,18 @@
       "authValue": "FREELLMAPI_MCP_AUTHORIZATION value",
       "copyAuth": "Copy Bearer authorization value",
       "security": "Keep both keys secret. Do not put them in the YAML file or logs. The tunnel client must stay running while you use the connector; ChatGPT workspace access may depend on your plan and permissions.",
-      "guide": "Open the full ChatGPT setup guide"
+      "guide": "Open the full ChatGPT setup guide",
+      "addWebServer": "In ChatGPT web, open Plugins → + → Add custom MCP server and enter the public HTTPS MCP URL shown here. Availability depends on your plan and workspace permissions.",
+      "authKeyHint": "If the connection screen offers API key/Bearer authentication, use the unified key. If it asks for an Authorization header, use the Bearer value shown below.",
+      "directLimit": "This page only displays the URL and key; it does not configure ChatGPT for you. OpenAI says public plugin submissions do not support static API keys/fixed Bearer tokens. If your ChatGPT custom-MCP screen does not offer this auth method, there is no terminal-free connection through this page; the tunnel alternative requires a separate running client and is intentionally not presented as a no-install option.",
+      "webGuide": "Open OpenAI’s custom MCP instructions"
+    },
+    "browserConnect": {
+      "title": "Connect with an API key in your browser",
+      "description": "Copy the FreeLLMAPI endpoint and unified API key for the client you want to use.",
+      "baseUrl": "OpenAI-compatible base URL",
+      "apiKey": "Unified API key",
+      "manualOnly": "This page shows the connection details; it does not change another app's settings. A client can connect here only if its own settings let you enter a custom base URL and API key. If those fields are unavailable, a terminal or local configuration may be required."
     }
   },
   "analytics": {
