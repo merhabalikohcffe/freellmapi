@@ -14,7 +14,7 @@
     "switchToChinese": "Çinceye geç",
     "switchToEnglish": "İngilizceye geç",
     "modelsMenu": "Model türlerine göz atın",
-    "agents": "Ajanlar",
+    "agents": "Bağlantı",
     "logs": "Günlükler",
     "analyticsMenu": "Analitik sayfaları"
   },
@@ -1285,11 +1285,11 @@
     "passwordMin": "En az {min} karakter"
   },
   "agents": {
-    "title": "Kodlama ajanları",
-    "description": "Kodlama araçlarını, otomatik oluşturulan ve yedeklemeye uygun bir yapılandırmayla tek bir ücretsiz model ağ geçidine bağlayın.",
+    "title": "Claude Code, Codex ve diğer araçları bağla",
+    "description": "Birleşik API anahtarını kullanarak istemcilerini bu FreeLLMAPI sunucusuna bağla. Kurulum komutlarını istemcilerin kurulu olduğu bilgisayarda çalıştır.",
     "apiKey": "API anahtarı",
-    "quickstartTitle": "Hızlı başlangıç",
-    "quickstart": "En hızlı yol: Claude Code'u canlı katalogdan yapılandırın.",
+    "quickstartTitle": "Nasıl bağlanır?",
+    "quickstart": "Önce Anahtarlar sayfasında sağlayıcı anahtarlarını ekle. Ardından aşağıdan Claude Code veya Codex'i seçip komutu kendi bilgisayarında çalıştır. Birleşik API anahtarını gizli tut.",
     "currentKey": "Geçerli birleşik anahtar:",
     "seenRecently": "Son zamanlarda görüldü",
     "setupLabel": "Otomatik kurulum",
