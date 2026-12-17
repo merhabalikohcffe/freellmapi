@@ -1285,11 +1285,11 @@
     "passwordMin": "En az {min} karakter"
   },
   "agents": {
-    "title": "Claude Code, Codex ve diğer araçları bağla",
-    "description": "Birleşik API anahtarını kullanarak istemcilerini bu FreeLLMAPI sunucusuna bağla. Kurulum komutlarını istemcilerin kurulu olduğu bilgisayarda çalıştır.",
+    "title": "Claude.ai, ChatGPT ve kodlama araçlarını bağla",
+    "description": "Birleşik API anahtarını desteklenen istemcilere bağla. Claude.ai ve ChatGPT için MCP kurulumu, terminal araçları için ayrı bağlantı adımları aşağıdadır.",
     "apiKey": "API anahtarı",
-    "quickstartTitle": "Nasıl bağlanır?",
-    "quickstart": "Önce Anahtarlar sayfasında sağlayıcı anahtarlarını ekle. Ardından aşağıdan Claude Code veya Codex'i seçip komutu kendi bilgisayarında çalıştır. Birleşik API anahtarını gizli tut.",
+    "quickstartTitle": "Claude Code ve terminal istemcileri",
+    "quickstart": "Bu kurulum komutu Claude Code terminal istemcisi içindir; Claude.ai web uygulaması için değildir. Claude.ai ve ChatGPT bağlantıları için aşağıdaki MCP kartlarını kullan.",
     "currentKey": "Geçerli birleşik anahtar:",
     "seenRecently": "Son zamanlarda görüldü",
     "setupLabel": "Otomatik kurulum",
@@ -1341,6 +1341,31 @@
       "zcode": "Z.ai'nin GLM modelleri için kodlama ajanı; sağlayıcı kaydıyla herhangi bir OpenAI uyumlu uç noktaya bağlanır.",
       "zero": "Kalıcı oturumlar, izinler ve OpenAI uyumlu herhangi bir sağlayıcıyla çalışan yerel bir terminal kodlama ajanı.",
       "dyad": "Açık kaynaklı bir masaüstü uygulama oluşturucu; bu ağ geçidini /v1 URL'siyle özel sağlayıcı olarak ekleyin."
+    },
+    "claudeAi": {
+      "title": "Claude.ai bağlantısı (MCP)",
+      "description": "FreeLLMAPI sunucunu Claude.ai’ye araç bağlantısı olarak ekle. Claude, FreeLLMAPI araçlarını çağırabilir; Claude’un kullandığı temel modeli değiştirmez.",
+      "mcpOn": "MCP açık",
+      "mcpOff": "MCP kapalı",
+      "enableMcp": "FreeLLMAPI’de Anahtarlar → Agent compatibility bölümünden MCP’yi etkinleştir.",
+      "configureConnector": "Claude.ai’de özel connector eklerken aşağıdaki URL’yi kullan. Giriş yöntemi olarak API key seç; Authorization: Bearer biçiminde gönder.",
+      "mcpUrl": "MCP sunucu URL’si",
+      "copyUrl": "MCP URL’sini kopyala",
+      "unifiedKey": "FreeLLMAPI birleşik API anahtarı",
+      "copyKey": "Birleşik API anahtarını kopyala",
+      "usage": "Bağlandıktan sonra sohbette + → Connectors menüsünden connector’ı etkinleştir. MCP; ask_freellmapi, healthcheck ve list_models gibi araçları sunar.",
+      "keysLink": "Anahtarlar ayarını aç"
+    },
+    "chatgptMcp": {
+      "title": "ChatGPT (Secure MCP Tunnel)",
+      "description": "ChatGPT, FreeLLMAPI’yi MCP araçları üzerinden çağırır. Tünel istemcisi birleşik API anahtarını ChatGPT connector ayarlarının dışında tutar.",
+      "enableMcp": "FreeLLMAPI’de Anahtarlar → Agent compatibility bölümünden MCP’yi etkinleştir.",
+      "configureTunnel": "Projedeki tunnel-client’ı aşağıdaki MCP URL’siyle yapılandır. CONTROL_PLANE_API_KEY ve FREELLMAPI_MCP_AUTHORIZATION değerlerini ortam değişkeni olarak ayarla; ikincisi “Bearer ” önekiyle birlikte olmalı.",
+      "addInChatgpt": "ChatGPT web’de özel MCP sunucusu ekle, Tunnel seç, tunnel ID’yi seç ve eklentiyi oluşturup etkinleştir.",
+      "authValue": "FREELLMAPI_MCP_AUTHORIZATION değeri",
+      "copyAuth": "Bearer kimlik doğrulama değerini kopyala",
+      "security": "Her iki anahtarı da gizli tut; YAML dosyasına veya loglara koyma. Connector’ı kullanırken tünel istemcisi çalışır durumda olmalı. ChatGPT’de MCP erişimi planına ve çalışma alanı izinlerine bağlı olabilir.",
+      "guide": "ChatGPT tam kurulum rehberini aç"
     }
   },
   "update": {

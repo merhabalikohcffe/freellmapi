@@ -1341,6 +1341,31 @@
       "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry.",
       "zero": "સ્થાયી સત્રો, પરવાનગીઓ અને કોઈપણ OpenAI-સુસંગત પ્રદાતા સાથેનો સ્થાનિક ટર્મિનલ કોડિંગ એજન્ટ.",
       "dyad": "ઓપન-સોર્સ ડેસ્કટોપ એપ બિલ્ડર; /v1 URL સાથે આ ગેટવેને કસ્ટમ પ્રોવાઇડર તરીકે ઉમેરો."
+    },
+    "claudeAi": {
+      "title": "Claude.ai (MCP connection)",
+      "description": "Add this FreeLLMAPI server as a Claude.ai tool connector. Claude can call FreeLLMAPI tools; this does not replace Claude's underlying model.",
+      "mcpOn": "MCP enabled",
+      "mcpOff": "MCP is off",
+      "enableMcp": "In FreeLLMAPI, enable MCP at Keys → Agent compatibility.",
+      "configureConnector": "In Claude.ai, add a custom connector using the URL below. Choose API key and send it as Authorization: Bearer.",
+      "mcpUrl": "MCP server URL",
+      "copyUrl": "Copy MCP server URL",
+      "unifiedKey": "FreeLLMAPI unified API key",
+      "copyKey": "Copy unified API key",
+      "usage": "After connecting, enable the connector in a chat using + → Connectors. The MCP surface includes ask_freellmapi, healthcheck, and list_models tools.",
+      "keysLink": "Open Keys settings"
+    },
+    "chatgptMcp": {
+      "title": "ChatGPT (Secure MCP Tunnel)",
+      "description": "ChatGPT uses FreeLLMAPI through its MCP tools. The tunnel client keeps your unified API key out of the ChatGPT connector settings.",
+      "enableMcp": "Enable MCP in FreeLLMAPI at Keys → Agent compatibility.",
+      "configureTunnel": "Configure the project’s tunnel-client with the MCP URL below. Set CONTROL_PLANE_API_KEY and FREELLMAPI_MCP_AUTHORIZATION as environment secrets; the latter must be the full Bearer value.",
+      "addInChatgpt": "In ChatGPT web, add a custom MCP server, choose Tunnel, select its tunnel ID, then create and install the plugin.",
+      "authValue": "FREELLMAPI_MCP_AUTHORIZATION value",
+      "copyAuth": "Copy Bearer authorization value",
+      "security": "Keep both keys secret. Do not put them in the YAML file or logs. The tunnel client must stay running while you use the connector; ChatGPT workspace access may depend on your plan and permissions.",
+      "guide": "Open the full ChatGPT setup guide"
     }
   },
   "update": {
